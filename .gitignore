@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.turbo/
+.cache/
+*.log
+.env.temp
+.env.local

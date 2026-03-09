@@ -1,0 +1,40 @@
+{
+  "name": "host",
+  "version": "1.0.0",
+  "description": "Host application for micro-frontend architecture",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "node scripts/start.js",
+    "dev:test": "node scripts/start.js --env=test",
+    "dev:staging": "node scripts/start.js --env=staging",
+    "dev:local-user": "node scripts/start.js --local=user",
+    "dev:local-sale": "node scripts/start.js --local=sale",
+    "dev:local-base": "node scripts/start.js --local=base",
+    "dev:test-user": "node scripts/start.js --env=test --local=user",
+    "dev:test-sale": "node scripts/start.js --env=test --local=sale",
+    "start": "node scripts/start.js",
+    "build": "webpack --mode production",
+    "clean": "rimraf dist .env.temp",
+    "lint": "echo \"Linting host...\"",
+    "test": "echo \"Testing host...\""
+  },
+  "dependencies": {
+    "react": "^16.14.0",
+    "react-dom": "^16.14.0",
+    "react-router-dom": "^5.3.4"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.20.0",
+    "@babel/preset-env": "^7.20.0",
+    "@babel/preset-react": "^7.18.0",
+    "babel-loader": "^9.1.0",
+    "css-loader": "^6.7.0",
+    "dotenv": "^17.3.1",
+    "html-webpack-plugin": "^5.5.0",
+    "rimraf": "^3.0.2",
+    "style-loader": "^3.3.0",
+    "webpack": "^5.75.0",
+    "webpack-cli": "^5.0.0",
+    "webpack-dev-server": "^4.11.0"
+  }
+}
