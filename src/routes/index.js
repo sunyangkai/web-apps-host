@@ -1,19 +1,17 @@
 import React, { lazy } from 'react';
 
-// 懒加载远程微应用组件
-const UserList = lazy(() => import('user/UserList'));
-const UserProfile = lazy(() => import('user/UserProfile'));
-const CampaignList = lazy(() => import('sale/CampaignList'));
-const CampaignDetail = lazy(() => import('sale/CampaignDetail'));
-
-// 懒加载共享组件
-const Header = lazy(() => import('base/Header'));
-
 // 首页组件
 const Home = lazy(() => import('../pages/Home'));
 
+// 微应用容器组件
+const UserApp = lazy(() => import('../containers/UserContainer'));
+const SaleApp = lazy(() => import('../containers/SaleContainer'));
+
 /**
- * 路由配置
+ * 顶层路由配置
+ *
+ * Host 只负责顶层路由划分（哪个路径对应哪个微应用）
+ * 子应用内部的详细路由由各自维护
  */
 const routes = [
   {
@@ -27,34 +25,20 @@ const routes = [
   },
   {
     path: '/user',
-    component: UserList,
+    component: UserApp,
     meta: {
       title: '用户管理',
-      description: '用户列表和管理',
-    },
-  },
-  {
-    path: '/user/:id',
-    component: UserProfile,
-    meta: {
-      title: '用户详情',
-      description: '查看用户详细信息',
+      description: '用户管理模块',
+      microApp: 'user', // 标识这是一个微应用
     },
   },
   {
     path: '/sale',
-    component: CampaignList,
+    component: SaleApp,
     meta: {
       title: '营销活动',
-      description: '营销活动列表',
-    },
-  },
-  {
-    path: '/sale/:id',
-    component: CampaignDetail,
-    meta: {
-      title: '活动详情',
-      description: '查看活动详细信息',
+      description: '营销活动模块',
+      microApp: 'sale', // 标识这是一个微应用
     },
   },
 ];
