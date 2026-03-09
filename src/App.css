@@ -75,66 +75,6 @@ body {
   color: #999;
 }
 
-/* 首页 */
-.home {
-  text-align: center;
-}
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 2rem;
-  margin-top: 3rem;
-}
-
-.card {
-  background: white;
-  border-radius: 8px;
-  padding: 2rem;
-  text-decoration: none;
-  color: inherit;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  transition: all 0.3s;
-  position: relative;
-  overflow: hidden;
-}
-
-.card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
-}
-
-.card-icon {
-  font-size: 48px;
-  margin-bottom: 1rem;
-}
-
-.card h3 {
-  font-size: 24px;
-  margin-bottom: 0.5rem;
-  color: #1890ff;
-}
-
-.card p {
-  color: #666;
-  line-height: 1.6;
-}
-
-.card-arrow {
-  position: absolute;
-  bottom: 1rem;
-  right: 1rem;
-  font-size: 24px;
-  color: #1890ff;
-  opacity: 0;
-  transition: all 0.3s;
-}
-
-.card:hover .card-arrow {
-  opacity: 1;
-  right: 1.5rem;
-}
-
 /* 模块容器 */
 .module-container {
   background: white;
@@ -158,9 +98,5 @@ body {
 
   .content {
     padding: 1rem;
-  }
-
-  .cards {
-    grid-template-columns: 1fr;
   }
 }
